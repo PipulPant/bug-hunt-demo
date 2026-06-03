@@ -338,6 +338,10 @@
   .bug-cat.ui{background:#E3F2FD;color:#1976D2}
   .bug-cat.func{background:#FFEBEE;color:#D32F2F}
   .bug-desc{margin-top:4px;color:#565959;line-height:1.45}
+  .bug-tier-head{position:sticky;top:0;background:white;padding:12px 0 6px;margin-top:6px;font-size:13px;font-weight:800;border-bottom:2px solid #232F3E;z-index:1}
+  .bug-tier-head:first-child{margin-top:0}
+  .bug-tier-count{display:inline-block;font-size:11px;font-weight:700;color:#565959}
+  .bug-tier-hint{font-size:11px;font-weight:400;color:#999;margin-top:2px}
 
   /* GOOGLE MODAL */
   .google-overlay{position:fixed;inset:0;background:rgba(32,33,36,.6);display:none;align-items:center;justify-content:center;z-index:2000;padding:20px}
@@ -429,18 +433,6 @@
       <div class="header-link" onclick="logout()"><span class="l1">&nbsp;</span><span class="l2">Sign Out</span></div>
     </div>
 
-    <div class="subnav" id="subnav">
-      <div class="subnav-item bold active" data-filter="all" onclick="handleNavClick(this)">☰ All</div>
-      <div class="subnav-item" data-filter="deals" onclick="handleNavClick(this)">Today's Deals</div>
-      <div class="subnav-item" data-page="customer-service" onclick="handleNavClick(this)">Customer Service</div>
-      <div class="subnav-item" data-page="registry" onclick="handleNavClick(this)">Registry</div>
-      <div class="subnav-item" data-page="gift-cards" onclick="handleNavClick(this)">Gift Cards</div>
-      <div class="subnav-item" data-page="sell" onclick="handleNavClick(this)">Sell</div>
-      <div class="subnav-item" data-filter="bestsellers" onclick="handleNavClick(this)">Best Sellers</div>
-      <div class="subnav-item" data-filter="new" onclick="handleNavClick(this)">New Releases</div>
-      <div class="subnav-item" data-page="books" onclick="handleNavClick(this)">Books</div>
-    </div>
-
     <div id="hero-wrap">
       <div class="hero-strip"><div>⚡ <strong>Lightning Deals</strong> &nbsp;|&nbsp; Free shipping on orders over $35 &nbsp;|&nbsp; Prime members get next-day delivery</div><div class="right">Showing results for your region</div></div>
     </div>
@@ -503,8 +495,8 @@
     <footer class="footer-main">
       <div class="footer-cols">
         <div class="footer-col"><h4>Get to Know Us</h4><a>Careers</a><a>About QualityKart</a><a>Press Releases</a></div>
-        <div class="footer-col"><h4>Make Money with Us</h4><a onclick="handleNavClick(document.querySelector('[data-page=sell]'))">Sell on QualityKart</a><a>Become an Affiliate</a></div>
-        <div class="footer-col"><h4>Let Us Help You</h4><a onclick="navPage('returns')">Your Orders</a><a onclick="handleNavClick(document.querySelector('[data-page=customer-service]'))">Customer Service</a><a onclick="handleNavClick(document.querySelector('[data-page=gift-cards]'))">Gift Cards</a></div>
+        <div class="footer-col"><h4>Make Money with Us</h4><a onclick="navPage('sell')">Sell on QualityKart</a><a>Become an Affiliate</a></div>
+        <div class="footer-col"><h4>Let Us Help You</h4><a onclick="navPage('returns')">Your Orders</a><a onclick="navPage('customer-service')">Customer Service</a><a onclick="navPage('gift-cards')">Gift Cards</a></div>
       </div>
     </footer>
     <div class="footer-bottom"><span class="brand">Quality<span style="color:#FF9900">Kart</span></span>© 2026 QualityKart Demo · QA Practice Site</div>
@@ -562,7 +554,7 @@
   <!-- BUG PANEL (admin only) -->
   <button id="toggle-bugs-btn" class="toggle-bugs-btn hidden" onclick="toggleBugPanel()">🐛 Bug Reference</button>
   <div id="bug-panel" class="bug-panel">
-    <div class="bug-panel-header"><h3>🐛 25 Bugs — problem_user build</h3><button class="cart-close" style="color:white" onclick="toggleBugPanel()">×</button></div>
+    <div class="bug-panel-header"><h3 id="bug-panel-title">🐛 Bugs — problem_user build</h3><button class="cart-close" style="color:white" onclick="toggleBugPanel()">×</button></div>
     <div class="bug-panel-content" id="bug-list"></div>
   </div>
 
@@ -619,7 +611,23 @@ const bugList=[
   {id:23,cat:"func",page:"listing",title:"Sort state resets silently",desc:"Sort dropdown resets to Featured after search."},
   {id:24,cat:"func",page:"listing",title:"Price filter off-by-one",desc:"Under $25 includes $25.00-equivalent boundary incorrectly."},
   {id:25,cat:"func",page:"listing",title:"Stock inconsistency across views",desc:"Listing stock state conflicts with detail stock state for a product."},
+  // ── Listing Page — additional (8 bugs) ──
+  {id:26,cat:"ui",page:"listing",title:"Brand name typo",desc:"Product #4 'USB-C Hub' shows brand 'TechPr0' (zero) instead of 'TechPro'."},
+  {id:27,cat:"func",page:"listing",title:"Zero review count",desc:"Product #10 'External SSD 1TB' shows (0) reviews despite a 4.7★ rating."},
+  {id:28,cat:"func",page:"listing",title:"Free delivery on paid-shipping item",desc:"Product #9 'Phone Stand' (no free shipping) incorrectly shows 'FREE delivery Tomorrow'."},
+  {id:29,cat:"ui",page:"listing",title:"Wrong call-to-action label",desc:"Product #7 '4K UHD Monitor' button reads 'Buy Now' instead of 'Add to Cart'."},
+  {id:30,cat:"ui",page:"listing",title:"Star icons don't match rating",desc:"Product #4 'USB-C Hub' renders 5 filled stars while the numeric rating is 4.2."},
+  {id:31,cat:"ui",page:"listing",title:"Missing Best Seller badge",desc:"Product #10 'External SSD 1TB' is a real best seller but its Best Seller badge is missing."},
+  {id:32,cat:"ui",page:"listing",title:"Price missing cents",desc:"Product #6 'Wireless Mouse' price displays as '$24' instead of '$24.99'."},
+  {id:33,cat:"func",page:"listing",title:"False low-stock urgency",desc:"Product #1 'Wireless Headphones' shows 'Only 3 left in stock' although it is fully in stock."},
 ];
+
+// Difficulty tiers — easy: spot visually on listing load · medium: needs one interaction · hard: needs cross-view comparison or a multi-step flow
+const bugDifficulty={
+  1:'easy',2:'easy',3:'easy',4:'easy',5:'easy',6:'easy',20:'easy',26:'easy',29:'easy',32:'easy',
+  7:'medium',8:'medium',9:'medium',11:'medium',12:'medium',14:'medium',17:'medium',18:'medium',19:'medium',21:'medium',23:'medium',27:'medium',28:'medium',30:'medium',33:'medium',
+  10:'hard',13:'hard',15:'hard',16:'hard',22:'hard',24:'hard',25:'hard',31:'hard',
+};
 
 const VALID_USERS={standard_user:"quality_kart",problem_user:"quality_kart",adminUser:"quality_kart"};
 let currentUser=null,cart=[],buggyBadge=0,persistedCart=[],persistedBadge=0,currentDetailId=null;
@@ -964,7 +972,7 @@ function renderAccount(){
      {icon:'🔐',title:'Login & Security',desc:'Edit login, name and mobile number',action:"showToast('Login & Security settings coming soon.')"},
      {icon:'🏠',title:'Your Addresses',desc:'Edit, remove or set default address',action:"showToast('Address book coming soon.')"},
      {icon:'💳',title:'Payment Methods',desc:'Manage payment methods and settings',action:"showToast('Payment methods coming soon.')"},
-     {icon:'🎁',title:'Gift Cards',desc:'View your balance and redeem cards',action:"handleNavClick(document.querySelector('[data-page=gift-cards]'))"},
+     {icon:'🎁',title:'Gift Cards',desc:'View your balance and redeem cards',action:"navPage('gift-cards')"},
      {icon:'📋',title:'Your Lists',desc:'View, modify and share your lists',action:"showToast('Your lists coming soon.')"}
     ].map(c=>`<div onclick="${c.action}" style="background:white;border:1px solid #ddd;border-radius:8px;padding:20px;cursor:pointer;transition:box-shadow .15s" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,.1)'" onmouseout="this.style.boxShadow=''"><div style="font-size:32px;margin-bottom:10px">${c.icon}</div><div style="font-weight:700;font-size:14px;margin-bottom:4px">${c.title}</div><div style="font-size:12px;color:#565959">${c.desc}</div></div>`).join('')}
 </div>
@@ -1020,17 +1028,21 @@ function renderProducts(list,filter){
     const q=document.getElementById('search-input').value.trim();
     if(q&&isProblem()&&rank%2===0){nameHtml=`<mark>${v.name}</mark>`;} // Bug 21
     const forcedBadge=isProblem()&&p.id===3?'<span class="badge bestseller">Best Seller</span>':''; // Bug 20
+    const reviewsDisplay=(isProblem()&&p.id===10)?'0':p.reviews.toLocaleString();        // Bug 27: zero review count
+    const freeShipDisplay=p.freeShip||(isProblem()&&p.id===9);                            // Bug 28: free delivery on paid-shipping item
+    const lowStock=(p.stock==='low')||(isProblem()&&(p.id===2||p.id===1));               // Bug 33: false low-stock urgency on #1
+    const cartLabel=(isProblem()&&p.id===7)?'Buy Now':'Add to Cart';                      // Bug 29: wrong CTA label
     card.innerHTML=`
       <div class="badge-row"><span>${forcedBadge||v.leftBadge||extraBadge}</span><span>${v.rightBadge}</span></div>
       <div class="product-image">${v.emoji}</div>
-      <div class="product-brand">${p.brand}</div>
+      <div class="product-brand">${v.brand}</div>
       <div class="product-name">${nameHtml}</div>
-      <div class="product-rating-row"><span class="stars">${v.stars}</span><span style="font-size:12px;color:#565959">${v.rating.toFixed(1)}</span><span class="reviews">(${p.reviews.toLocaleString()})</span></div>
+      <div class="product-rating-row"><span class="stars">${v.stars}</span><span style="font-size:12px;color:#565959">${v.rating.toFixed(1)}</span><span class="reviews">(${reviewsDisplay})</span></div>
       <div class="product-price-row"><span class="product-price">${v.priceHtml}</span></div>
       <div class="product-meta">${v.description}</div>
-      ${p.freeShip?'<div class="free-ship"><strong>FREE delivery</strong> Tomorrow</div>':'<div class="free-ship" style="color:#565959">Standard shipping</div>'}
-      ${(isProblem()&&p.id===2)?'<span class="stock-status low">Only 3 left in stock</span>':(p.stock==='low'?'<span class="stock-status low">Only 3 left in stock</span>':'<span class="stock-status in">In Stock</span>')}
-      <button class="add-to-cart-btn">Add to Cart</button>`;
+      ${freeShipDisplay?'<div class="free-ship"><strong>FREE delivery</strong> Tomorrow</div>':'<div class="free-ship" style="color:#565959">Standard shipping</div>'}
+      ${lowStock?'<span class="stock-status low">Only 3 left in stock</span>':'<span class="stock-status in">In Stock</span>'}
+      <button class="add-to-cart-btn">${cartLabel}</button>`;
     card.addEventListener('click',()=>{
       if(isProblem())showDetail((p.id%products.length)+1);
       else showDetail(p.id);
@@ -1045,7 +1057,7 @@ function renderProducts(list,filter){
 }
 
 function getDisplayValues(p){
-  let name=p.name,emoji=p.emoji,rating=p.rating,description=p.description;
+  let name=p.name,emoji=p.emoji,rating=p.rating,description=p.description,brand=p.brand;
   let leftBadge=p.bestseller?'<span class="badge bestseller">Best Seller</span>':'';
   let rightBadge='',cssBroken=false;
   let priceHtml=`<span class="sup">$</span>${p.price.toFixed(2).split('.')[0]}<span class="sup">${p.price.toFixed(2).split('.')[1]}</span>`;
@@ -1060,11 +1072,15 @@ function getDisplayValues(p){
     if(p.id===6)rating=6.0;
     if(p.id===8)rightBadge='<span class="badge oos">Out of Stock</span>';
     if(p.id===5){priceHtml=`<span class="strike-price">$129.99</span><span class="sup">$</span>90<span class="sup">99</span>`;detailPrice=`<span class="sup">$</span>90<span class="sup">.99</span>`;rightBadge='<span class="badge discount">30% OFF</span>';}
+    if(p.id===4)brand="TechPr0";                                              // Bug 26: brand name typo
+    if(p.id===6)priceHtml=`<span class="sup">$</span>24`;                       // Bug 32: price missing cents
+    if(p.id===10)leftBadge='';                                                 // Bug 31: missing Best Seller badge on a real bestseller
   }
   let stars='';
   if(rating>5)stars='★★★★★★';
   else{const f=Math.floor(rating),h=(rating%1)>=.5;for(let i=0;i<f;i++)stars+='★';if(h)stars+='☆';for(let i=f+(h?1:0);i<5;i++)stars+='☆';}
-  return{name,emoji,rating,description,leftBadge,rightBadge,cssBroken,priceHtml,detailPrice,stars};
+  if(isProblem()&&p.id===4)stars='★★★★★';                                       // Bug 30: stars don't match numeric rating (4.2)
+  return{name,emoji,rating,brand,description,leftBadge,rightBadge,cssBroken,priceHtml,detailPrice,stars};
 }
 
 function filterByRating(min,el){
@@ -1350,7 +1366,15 @@ function togglePwVisibility(cb){document.getElementById('g-password').type=cb.ch
 // BUG PANEL (admin only)
 function toggleBugPanel(){document.getElementById('bug-panel').classList.toggle('open');}
 function renderBugList(){
-  document.getElementById('bug-list').innerHTML=bugList.map(b=>`<div class="bug-item"><strong>Bug #${b.id}: ${b.title}</strong><span class="bug-cat ${b.cat}">${b.cat==='ui'?'UI':'FUNCTIONAL'}</span><div class="bug-desc">${b.desc}</div></div>`).join('');
+  document.getElementById('bug-panel-title').textContent=`🐛 ${bugList.length} Bugs — problem_user build`;
+  const tiers=[['easy','🟢 Easy','Spot visually on listing load'],['medium','🟡 Medium','Needs one interaction'],['hard','🔴 Hard','Needs cross-view comparison or a multi-step flow']];
+  const html=tiers.map(([key,label,hint])=>{
+    const items=bugList.filter(b=>(bugDifficulty[b.id]||'medium')===key);
+    if(!items.length)return'';
+    return`<div class="bug-tier-head">${label} <span class="bug-tier-count">${items.length}</span><div class="bug-tier-hint">${hint}</div></div>`+
+      items.map(b=>`<div class="bug-item"><strong>Bug #${b.id}: ${b.title}</strong><span class="bug-cat ${b.cat}">${b.cat==='ui'?'UI':'FUNCTIONAL'}</span><div class="bug-desc">${b.desc}</div></div>`).join('');
+  }).join('');
+  document.getElementById('bug-list').innerHTML=html;
 }
 
 // EVENTS
